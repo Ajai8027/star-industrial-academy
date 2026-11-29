@@ -1,0 +1,77 @@
+.section {
+  padding: 68px 0;
+  background: var(--white);
+}
+
+.inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.headerBlock {
+  max-width: 760px;
+}
+
+.heading {
+  margin-bottom: 0;
+  color: var(--midnight);
+  font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+  margin-top: 34px;
+}
+
+.card {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #dce9eb;
+  border-radius: var(--radius-card);
+  background: var(--page);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: var(--mist);
+  color: var(--teal);
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.cardTitle {
+  margin-bottom: 10px;
+  color: var(--midnight);
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.cardText {
+  margin-bottom: 0;
+  line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 84px 0;
+  }
+
+  .card {
+    padding: 32px;
+  }
+}

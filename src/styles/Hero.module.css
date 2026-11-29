@@ -1,0 +1,115 @@
+.hero {
+  padding: 52px 0 64px;
+  background: linear-gradient(180deg, var(--mist) 0%, var(--page) 100%);
+}
+
+.inner {
+  display: grid;
+  gap: 32px;
+  align-items: center;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.content {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--teal);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.title {
+  max-width: 680px;
+  margin-bottom: 18px;
+  color: var(--midnight);
+  font-size: clamp(2.1rem, 8vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.copy {
+  max-width: 620px;
+  margin-bottom: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: var(--radius-cta);
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.primary {
+  background: var(--teal);
+  color: var(--white);
+}
+
+.primary:hover {
+  background: #066c76;
+}
+
+.secondary {
+  border: 1px solid #b9d4d7;
+  background: var(--white);
+  color: var(--midnight);
+}
+
+.secondary:hover {
+  border-color: var(--teal);
+}
+
+.ribbon {
+  margin: 28px 0 0;
+  color: var(--midnight);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.figure {
+  min-width: 0;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+  box-shadow: 0 24px 60px rgba(16, 42, 67, 0.14);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    padding: 72px 0 80px;
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 56px;
+  }
+
+  .copy {
+    font-size: 1.06rem;
+  }
+}
