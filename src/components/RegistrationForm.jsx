@@ -1,7 +1,8 @@
-import React, { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { PROGRAM_OPTIONS, REGISTRATION } from '../data/content.js';
 import {
-  shouldSubmitToLocalApi,
+  getRegistrationMode,
+  getRegistrationModeNote,
   submitRegistration,
   validateRegistration,
 } from '../utils/registration.js';
@@ -20,7 +21,7 @@ export default function RegistrationForm() {
   const [status, setStatus] = useState({ type: '', message: '' });
   const [submitting, setSubmitting] = useState(false);
   const formRef = useRef(null);
-  const localApiMode = shouldSubmitToLocalApi();
+  const registrationMode = useMemo(getRegistrationMode, []);
 
   const focusFirstInvalid = () => {
     window.requestAnimationFrame(() => {
@@ -76,13 +77,7 @@ export default function RegistrationForm() {
     });
   };
 
-  const isOfflineFile = window.location.protocol === 'file:';
-
-  const modeNote = localApiMode
-    ? 'Local API mode: details are sent only to the local receiver at http://localhost:8765.'
-    : isOfflineFile
-      ? 'Offline file mode: no request is sent. Details stay in this browser and are not transmitted.'
-      : 'Hosted preview mode: no request is sent. Details stay in this browser and are not transmitted.';
+  const modeNote = getRegistrationModeNote(registrationMode);
 
   return (
     <section id="register" className={styles.section} aria-labelledby="register-title">

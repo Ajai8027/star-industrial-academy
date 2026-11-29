@@ -1,11 +1,20 @@
 import { chromium } from 'playwright-core';
+import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const BASE_URL = process.env.BASE_URL || 'http://localhost:5173';
 const PREVIEW_URL = process.env.PREVIEW_URL || '';
+const EDGE_CANDIDATES = [
+  process.env.EDGE_PATH,
+  'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+  'C:/Program Files/Microsoft/Edge/Application/msedge.exe',
+  '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+  '/usr/bin/microsoft-edge',
+  '/usr/bin/microsoft-edge-stable',
+].filter(Boolean);
 const EDGE_PATH =
-  process.env.EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+  EDGE_CANDIDATES.find((candidate) => existsSync(candidate)) || EDGE_CANDIDATES[0];
 const VIEWPORTS = [375, 768, 1440];
 const rootDir = path.resolve(process.cwd(), '..');
 const evidenceDir = path.join(rootDir, 'evidence');

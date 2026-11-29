@@ -1,5 +1,4 @@
-import React from 'react';
-import { STEPS } from '../data/content.js';
+import { STEPS, UI_COPY } from '../data/content.js';
 import styles from '../styles/HowItWorks.module.css';
 
 export default function HowItWorks() {
@@ -11,7 +10,7 @@ export default function HowItWorks() {
     >
       <div className={styles.inner}>
         <h2 id="how-it-works-title" className={styles.heading}>
-          A straightforward path to getting started
+          {UI_COPY.howItWorksHeading}
         </h2>
 
         <ol className={styles.grid}>

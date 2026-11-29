@@ -1,16 +1,14 @@
 .section {
-  padding: 68px 0;
+  composes: section from './shared.module.css';
   background: var(--midnight);
   color: var(--white);
 }
 
 .inner {
+  composes: inner from './shared.module.css';
   display: grid;
   gap: 34px;
   align-items: start;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 20px;
 }
 
 .intro {

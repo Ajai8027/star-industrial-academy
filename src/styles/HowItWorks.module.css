@@ -4,17 +4,11 @@
 }
 
 .inner {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 20px;
+  composes: inner from './shared.module.css';
 }
 
 .heading {
-  margin-bottom: 0;
-  color: var(--midnight);
-  font-size: clamp(1.85rem, 4.5vw, 2.55rem);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  composes: heading from './shared.module.css';
 }
 
 .grid {

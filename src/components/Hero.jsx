@@ -1,5 +1,4 @@
-import React from 'react';
-import { HERO } from '../data/content.js';
+import { HERO, UI_COPY } from '../data/content.js';
 import styles from '../styles/Hero.module.css';
 
 export default function Hero() {
@@ -15,10 +14,10 @@ export default function Hero() {
 
           <div className={styles.actions}>
             <a className={styles.primary} href="#programs">
-              Explore Programs
+              {UI_COPY.heroPrimaryCta}
             </a>
             <a className={styles.secondary} href="#register">
-              Register Interest
+              {UI_COPY.heroSecondaryCta}
             </a>
           </div>
 

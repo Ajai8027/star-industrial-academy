@@ -1,5 +1,4 @@
-import React from 'react';
-import { BENEFITS } from '../data/content.js';
+import { BENEFITS, UI_COPY } from '../data/content.js';
 import styles from '../styles/Benefits.module.css';
 
 export default function Benefits() {
@@ -8,7 +7,7 @@ export default function Benefits() {
       <div className={styles.inner}>
         <div className={styles.headerBlock}>
           <h2 id="benefits-title" className={styles.heading}>
-            Learn with a clear purpose
+            {UI_COPY.benefitsHeading}
           </h2>
         </div>
 

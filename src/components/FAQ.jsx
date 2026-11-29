@@ -1,5 +1,4 @@
-import React from 'react';
-import { FAQS } from '../data/content.js';
+import { FAQS, UI_COPY } from '../data/content.js';
 import styles from '../styles/FAQ.module.css';
 
 export default function FAQ() {
@@ -7,7 +6,7 @@ export default function FAQ() {
     <section id="faq" className={styles.section} aria-labelledby="faq-title">
       <div className={styles.inner}>
         <h2 id="faq-title" className={styles.heading}>
-          Frequently asked questions
+          {UI_COPY.faqHeading}
         </h2>
 
         <div className={styles.list}>

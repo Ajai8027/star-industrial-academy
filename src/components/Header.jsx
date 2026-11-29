@@ -1,8 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { NAV_ITEMS } from '../data/content.js';
+import { useEffect, useRef, useState } from 'react';
+import { BRAND, NAV_ITEMS, UI_COPY } from '../data/content.js';
 import styles from '../styles/Header.module.css';
 
-const ITEMS = [...NAV_ITEMS, { label: 'Register', href: '#register' }];
+const ITEMS = [
+  ...NAV_ITEMS,
+  { label: UI_COPY.registerNavLabel, href: '#register' },
+];
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -28,13 +31,8 @@ export default function Header() {
       if (event.matches) setOpen(false);
     };
 
-    if (desktop.addEventListener) {
-      desktop.addEventListener('change', resetOnDesktop);
-      return () => desktop.removeEventListener('change', resetOnDesktop);
-    }
-
-    desktop.addListener(resetOnDesktop);
-    return () => desktop.removeListener(resetOnDesktop);
+    desktop.addEventListener('change', resetOnDesktop);
+    return () => desktop.removeEventListener('change', resetOnDesktop);
   }, []);
 
   return (
@@ -43,7 +41,7 @@ export default function Header() {
         <a
           className={styles.brand}
           href="#main-content"
-          aria-label="Star Industrial Academy. Skip to main content."
+          aria-label={`${BRAND}. ${UI_COPY.skipLink}.`}
         >
           <img
             className={styles.logo}
@@ -72,7 +70,7 @@ export default function Header() {
           type="button"
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-label={open ? UI_COPY.closeMenuLabel : UI_COPY.openMenuLabel}
           onClick={() => setOpen((current) => !current)}
         >
           <span className={styles.toggleIcon} aria-hidden="true">
@@ -80,7 +78,7 @@ export default function Header() {
             <span />
             <span />
           </span>
-          <span className={styles.toggleText}>Menu</span>
+          <span className={styles.toggleText}>{UI_COPY.menuLabel}</span>
         </button>
       </div>
 

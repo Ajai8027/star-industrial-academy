@@ -6,11 +6,9 @@
 }
 
 .inner {
+  composes: inner from './shared.module.css';
   display: grid;
   gap: 22px;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 20px;
 }
 
 .brand {

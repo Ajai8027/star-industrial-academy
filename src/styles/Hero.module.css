@@ -4,12 +4,10 @@
 }
 
 .inner {
+  composes: inner from './shared.module.css';
   display: grid;
   gap: 32px;
   align-items: center;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 20px;
 }
 
 .content {

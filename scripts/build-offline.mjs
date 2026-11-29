@@ -43,8 +43,19 @@ function dataUriFor(assetRef) {
   return `data:${mime};base64,${readFileSync(file).toString('base64')}`;
 }
 
+const ASSET_REFERENCE = /(?:\/|\.\/|\.\.\/)assets\/[A-Za-z0-9._-]+/g;
+
 function inlineAssetRefs(text) {
-  return text.replace(/\/assets\/[A-Za-z0-9._-]+/g, (assetRef) => dataUriFor(assetRef));
+  const inlined = text.replace(ASSET_REFERENCE, (assetRef) => dataUriFor(assetRef));
+  const unresolved = inlined.match(ASSET_REFERENCE);
+
+  if (unresolved) {
+    throw new Error(
+      `Unresolved asset references after inlining: ${[...new Set(unresolved)].join(', ')}`,
+    );
+  }
+
+  return inlined;
 }
 
 const scriptMatch = html.match(

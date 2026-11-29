@@ -87,3 +87,24 @@ export const FAQS = [
     answer: 'No. This form records interest; enrollment details are shared separately.',
   },
 ];
+
+export const FOOTER = {
+  brand: BRAND,
+  tagline: 'Skills for the next shift.',
+  copyright: '© 2026 Star Industrial Academy',
+};
+
+export const UI_COPY = {
+  skipLink: 'Skip to main content',
+  registerNavLabel: 'Register',
+  menuLabel: 'Menu',
+  openMenuLabel: 'Open navigation menu',
+  closeMenuLabel: 'Close navigation menu',
+  heroPrimaryCta: 'Explore Programs',
+  heroSecondaryCta: 'Register Interest',
+  benefitsHeading: 'Learn with a clear purpose',
+  programsHeading: 'Choose your next learning path',
+  programLink: 'Register interest',
+  howItWorksHeading: 'A straightforward path to getting started',
+  faqHeading: 'Frequently asked questions',
+};

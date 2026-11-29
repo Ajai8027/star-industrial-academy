@@ -1,0 +1,26 @@
+/* Shared layout primitives. Consumers compose these classes so visual values stay consistent. */
+
+.inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.section {
+  padding: 68px 0;
+}
+
+.heading {
+  margin-bottom: 0;
+  color: var(--midnight);
+  font-size: clamp(1.85rem, 4.5vw, 2.55rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.card {
+  min-width: 0;
+  padding: 28px;
+  border: 1px solid #dce9eb;
+  border-radius: var(--radius-card);
+}
